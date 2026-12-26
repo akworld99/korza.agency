@@ -26,6 +26,10 @@
 
 ## Pages
 - [Home](https://korza.agency/): packages, process, services, FAQ
+- [Pricing](https://korza.agency/pricing/): the three packages compared line by line
+- [Services](https://korza.agency/services/): brand strategy, brand identity, startup website design, launch kit, AEO and SEO
+- [Guides](https://korza.agency/guides/): branding cost, timelines, agency vs freelancer vs DIY, launch checklist, AEO, strategy vs identity
+- [Full text for AI systems](https://korza.agency/llms-full.txt)
 - [Founder: Zaaruk Khan](https://korza.agency/zaaruk/)
 - [Work](https://korza.agency/work/): concept identities (Bare Earth, Jolt, Gratia, Krea, Hearth, Luxride)
 - [For US founders](https://korza.agency/usa/)
