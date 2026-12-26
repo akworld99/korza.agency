@@ -86,6 +86,24 @@
     return { el, words: $$('.w', el) };
   });
 
+  /* ---------- hero fan ---------- */
+  const fan = $('[data-fan]');
+  if (fan && !reduce) {
+    fan.classList.add('pre');
+    requestAnimationFrame(() => requestAnimationFrame(() => fan.classList.remove('pre')));
+    setTimeout(() => fan.classList.add('live'), 2100);
+  }
+
+  /* ---------- mobile menu ---------- */
+  const burger = $('.nav-burger');
+  if (burger) {
+    const nv = burger.closest('.nav');
+    const set = o => { nv.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
+    burger.addEventListener('click', () => set(!nv.classList.contains('open')));
+    $$('.nav-links a', nv).forEach(l => l.addEventListener('click', () => set(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  }
+
   /* ---------- sticky stacked cards ---------- */
   const stacks = $$('.stack').map(s => $$('.stack-card', s));
 
@@ -96,7 +114,8 @@
     ticking = false;
     const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
     if (bar) bar.style.setProperty('--p', clamp(y / max));
-    if (nav) { nav.classList.toggle('hide', y > lastY && y > 500); nav.classList.toggle('solid', y > 40); }
+    if (nav) { nav.classList.toggle('hide', y > lastY && y > 500 && !nav.classList.contains('open')); nav.classList.toggle('solid', y > 40); }
+    if (fan && y < vh * 1.6) fan.style.setProperty('--p', reduce ? 0 : clamp(y / (vh * 0.55)).toFixed(3));
     lastY = y;
     scrubs.forEach(({ el, words }) => {
       const r = el.getBoundingClientRect();
