@@ -638,3 +638,57 @@ img{height:auto}
 .scrub .w{opacity:.38}
 .hero h1.rise{opacity:1;animation-name:rise-h}
 @keyframes rise-h{from{transform:translateY(34px);filter:blur(14px)}to{transform:none;filter:blur(0)}}
+
+/* =====================================================================
+   v5 — Zaaruk's high-res backgrounds, matched per section
+   ===================================================================== */
+.beam,.wings{display:none}
+.bgx,.hero-x::before,.hero-founder::before,.hero-short::before,.problem::before,.pricing::before,.ig::before,.services::before,.markets::before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-repeat:no-repeat;background-size:cover}
+/* hero: the wave, sweeping down toward the work cards */
+.hero-x::before{background-image:url("assets/bg/wave.webp");background-position:50% 0;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);
+  animation:bgdrift 22s ease-in-out infinite alternate}
+@keyframes bgdrift{from{transform:scale(1.04) translate3d(-1.2%,0,0)}to{transform:scale(1.12) translate3d(1.5%,-1.5%,0)}}
+.hero-x .blobs{opacity:.28}
+.hero-x .hero-inner{position:relative}
+.hero-x .hero-inner::before{content:"";position:absolute;inset:-12% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);pointer-events:none}
+/* inner-page heroes: soft glow from the top right */
+.hero-founder::before,.hero-short::before{background-image:url("assets/bg/glow-b.webp");background-position:100% 0;opacity:.8;
+  -webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+.hero-founder .blobs,.hero-short .blobs{opacity:.2}
+/* problem: glow from the top right */
+.problem::before{background-image:url("assets/bg/glow-b.webp");background-position:100% 20%;opacity:.6;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 70%,transparent 100%)}
+/* pricing: aurora rising behind the cards */
+.pricing::before{background-image:url("assets/bg/aurora.webp");background-position:50% 100%;top:38%;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000 80%,transparent 100%)}
+.plan{background:linear-gradient(180deg,rgba(8,10,18,.94),rgba(5,9,26,.9));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* instagram: glow from the bottom, mirrored to sit behind the profile card */
+.ig::before{background-image:url("assets/bg/glow-a.webp");background-position:50% 30%;transform:scaleX(-1);right:45%;opacity:.75;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 100%)}
+/* services + markets: faint glow so long sections don't go flat */
+.services::before{background-image:url("assets/bg/glow-a.webp");background-position:100% 100%;left:40%;opacity:.4;
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 60%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 70% 60%,#000 20%,transparent 100%)}
+.markets::before{background-image:url("assets/bg/wave.webp");background-position:50% 50%;transform:scaleY(-1);opacity:.35;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 40%,#000 60%,transparent 100%)}
+/* process cards + time-zone card: the metallic bars */
+.stack-card,.tz-card{isolation:isolate;overflow:hidden}
+.stack-card::before,.tz-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,#05070f 0%,rgba(5,7,15,.86) 42%,rgba(5,7,15,.25) 100%),url("assets/bg/bars.webp") 100% 50%/cover no-repeat}
+.stack-card:nth-child(2)::before{background-position:0 0,60% 30%;filter:hue-rotate(28deg)}
+.stack-card:nth-child(3)::before{background-position:0 0,100% 100%;filter:hue-rotate(-18deg)}
+.stack-card,.stack-card:nth-child(2),.stack-card:nth-child(3),.tz-card{background:#05070f}
+/* final CTA: aurora inside the card */
+.cta{background:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.15) 100%),url("assets/bg/aurora.webp") 50% 100%/cover no-repeat,#03050c}
+.cta .blobs{display:none}
+@media (max-width:900px){
+  .ig::before{right:0;opacity:.55}
+  .services::before{left:0}
+  .stack-card::before,.tz-card::before{background:linear-gradient(180deg,rgba(5,7,15,.35) 0%,rgba(5,7,15,.9) 45%,#05070f 100%),url("assets/bg/bars.webp") 70% 0/cover no-repeat}
+}
+@media (prefers-reduced-motion:reduce){.hero-x::before{animation:none}}
+.hero-x::before{opacity:.62}
+.hero-x .hero-inner::before{background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+.hero-x::before{inset:0 0 auto 0;aspect-ratio:1672/941;min-height:640px;max-height:100%;background-position:50% 50%;opacity:.7;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
