@@ -583,3 +583,4 @@ h2{font-weight:500;letter-spacing:-.04em;line-height:1.04;font-size:clamp(36px,4
   .wt-panel{transition:opacity .2s}
   .stack-card{position:relative;top:auto}
 }
+.hero .beam-hero{clip-path:none;-webkit-mask-image:linear-gradient(105deg,#000 0%,rgba(0,0,0,.4) 14%,transparent 38%),linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(105deg,#000 0%,rgba(0,0,0,.4) 14%,transparent 38%),linear-gradient(180deg,#000 55%,transparent 100%)}
