@@ -26,6 +26,7 @@
 
 ## Pages
 - [Home](https://korza.agency/): packages, process, services, FAQ
+- [Website in 7 days](https://korza.agency/website-in-7-days/): a website for $500 in 7 days with CMS, on-site SEO, Google Analytics, Search Console and Microsoft Clarity; event tracking and Meta Pixel setup free after launch; waitlist open
 - [Pricing](https://korza.agency/pricing/): the three packages compared line by line
 - [Services](https://korza.agency/services/): brand strategy, brand identity, startup website design, launch kit, AEO and SEO
 - [Guides](https://korza.agency/guides/): branding cost, timelines, agency vs freelancer vs DIY, launch checklist, AEO, strategy vs identity

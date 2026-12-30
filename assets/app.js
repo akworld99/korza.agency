@@ -169,7 +169,7 @@
   /* ---------- pointer: spotlight, tilt, magnetic, blob parallax ---------- */
   if (fine && !reduce) {
     document.addEventListener('pointermove', e => {
-      const c = e.target.closest && e.target.closest('.card,.svc,.plan,.mk,.stack-card,.fq');
+      const c = e.target.closest && e.target.closest('.card,.svc,.plan,.mk,.stack-card,.fq,.inc');
       if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
     }, { passive: true });
     $$('.ig-card,.founder-photo,.plan').forEach(el => {
@@ -189,6 +189,67 @@
       const x = (e.clientX / innerWidth - 0.5) * 60, y = (e.clientY / innerHeight - 0.5) * 60;
       blobs.forEach(b => { b.style.setProperty('--px', x + 'px'); b.style.setProperty('--py', y + 'px'); });
     }, { passive: true });
+  }
+
+  /* ---------- live site previews ---------- */
+  const sm = $('#smodal');
+  if (sm) {
+    const img = $('#sm-img'), ti = $('#sm-t'), de = $('#sm-d'), li = $('#sm-l'); let last = null;
+    const close = () => { sm.classList.remove('on'); setTimeout(() => { sm.hidden = true; }, 350); document.documentElement.style.overflow = ''; if (lenis) lenis.start(); if (last) last.focus(); };
+    $$('[data-site]').forEach(b => b.addEventListener('click', () => {
+      last = b; img.src = b.dataset.img; img.alt = b.dataset.name + ' website'; ti.textContent = b.dataset.name; de.textContent = b.dataset.desc; li.href = b.dataset.url;
+      sm.hidden = false; document.documentElement.style.overflow = 'hidden'; if (lenis) lenis.stop();
+      requestAnimationFrame(() => requestAnimationFrame(() => sm.classList.add('on'))); $('#sm-x').focus();
+    }));
+    $('#sm-x').addEventListener('click', close);
+    sm.addEventListener('click', e => { if (e.target === sm) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !sm.hidden) close(); });
+  }
+
+  /* ---------- landing page: day counter, timeline, sticky CTA ---------- */
+  const dayEl = $('[data-day]');
+  if (dayEl && !reduce) {
+    const t0 = performance.now();
+    setInterval(() => { const p = ((performance.now() - t0) % 9000) / 9000; dayEl.textContent = p > 0.78 ? 'Live' : 'Day ' + Math.min(7, 1 + Math.floor(p / 0.78 * 7)); }, 200);
+  } else if (dayEl) dayEl.textContent = 'Day 7';
+  const tl = $('[data-tl]'), sticky = $('.lp-sticky'), wlForm = $('#waitlist');
+  if (tl || sticky) {
+    const steps = tl ? $$('.tl-step', tl) : [];
+    const f = () => {
+      if (tl) { const r = tl.getBoundingClientRect(); const p = clamp((innerHeight * 0.78 - r.top) / (r.height + innerHeight * 0.2)); tl.style.setProperty('--tp', reduce ? 1 : p.toFixed(3)); steps.forEach((s, k) => s.classList.toggle('on', reduce || p > (k + 0.15) / steps.length)); }
+      if (sticky && wlForm) { const r = wlForm.getBoundingClientRect(); sticky.classList.toggle('show', r.bottom < 0 || r.top > innerHeight); }
+    };
+    addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+  }
+
+  /* ---------- waitlist form ---------- */
+  if (wlForm) {
+    const src = wlForm.querySelector('input[type=hidden]');
+    const q = new URLSearchParams(location.search), keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+    let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('kz_src') || '{}'); } catch (e) {}
+    keep.forEach(k => { if (q.get(k)) saved[k] = q.get(k).slice(0, 120); });
+    if (!saved.ref && document.referrer && !document.referrer.includes(location.host)) saved.ref = document.referrer.slice(0, 120);
+    try { sessionStorage.setItem('kz_src', JSON.stringify(saved)); } catch (e) {}
+    const err = $('.wl-err', wlForm), btn = $('.wl-submit', wlForm);
+    wlForm.addEventListener('submit', async e => {
+      e.preventDefault(); err.hidden = true;
+      if (wlForm.company_site.value) return;
+      let ok = true;
+      $$('[required]', wlForm).forEach(i => { const bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value.trim())); i.classList.toggle('bad', bad); if (bad && ok) { i.focus(); ok = false; } });
+      if (!ok) return;
+      src.value = Object.entries(saved).map(([k, v]) => k + '=' + v).join(' | ') || 'direct';
+      const data = new FormData(wlForm); data.delete('company_site');
+      btn.disabled = true; btn.firstElementChild.textContent = 'Sending…';
+      try {
+        await fetch(wlForm.action, { method: 'POST', mode: 'no-cors', body: data });
+        window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'waitlist_signup' });
+        if (window.gtag) gtag('event', 'generate_lead', { form: 'website_waitlist' });
+        if (window.fbq) fbq('track', 'Lead');
+        if (window.clarity) clarity('event', 'waitlist_signup');
+        location.href = wlForm.dataset.thanks;
+      } catch (x) { err.hidden = false; btn.disabled = false; btn.firstElementChild.textContent = 'Join the waitlist'; }
+    });
+    $$('input,textarea', wlForm).forEach(i => i.addEventListener('input', () => i.classList.remove('bad')));
   }
 
   /* ---------- Instagram embeds, loaded when near ---------- */
