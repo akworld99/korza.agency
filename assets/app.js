@@ -259,3 +259,9 @@
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s);
   }, { rootMargin: '700px' }).observe(igs);
 })();
+
+/* announcement bar */
+(function(){var b=document.querySelector('[data-topbar]');if(!b)return;
+try{if(sessionStorage.getItem('kz_tb')==='0'){b.classList.add('off');return}}catch(e){}
+var c=b.querySelector('.tb-close');if(c)c.addEventListener('click',function(){b.classList.add('off');try{sessionStorage.setItem('kz_tb','0')}catch(e){}});
+})();
